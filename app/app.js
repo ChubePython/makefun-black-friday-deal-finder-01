@@ -89,7 +89,7 @@ function cardHtml(d) {
     <span class="was">${money(d.was)}</span>
     <span class="save">${pct}% off · save ${money(Math.round((d.was - d.price) * 100) / 100)}</span></div>
     <p class="note">${esc(d.note)}</p>
-    <p class="checked">Checked ${esc(d.checked.slice(0, 10))} · ${esc(d.source)}</p>
+    <p class="checked">Checked ${esc(d.checked.slice(0, 16).replace('T', ' ') + ' UTC')} · ${esc(d.source)}</p>
     <div class="actions">
       <a class="btn btn-store" href="${esc(d.url)}" target="_blank" rel="noopener">View at ${esc(d.store)} ↗</a>
       <a class="btn btn-ghost" href="#/deal/${esc(d.id)}">Details</a>
@@ -103,7 +103,7 @@ function renderBoard(s) {
   boardEl.hidden = false;
   const list = applyFilters(deals, s);
   countEl.textContent = list.length === deals.length
-    ? `${deals.length} deals, best first. Checked ${CHECKED_AT.slice(0, 10)}.`
+    ? `${deals.length} deals, best first. Checked ${CHECKED_AT.slice(0, 16).replace('T', ' ') + ' UTC'}.`
     : `${list.length} of ${deals.length} deals match.`;
   boardEl.innerHTML = list.length
     ? list.map(cardHtml).join('')
@@ -125,7 +125,7 @@ function renderDetail(id) {
   const compare = rows.length > 1 ? `<div class="compare"><h3>Same product, other stores</h3>
     <table><tr><th>Store</th><th>Price</th><th></th></tr>
     ${rows.map((r) => `<tr><td>${esc(r.store)}</td><td>${money(r.price)}</td><td class="${r.price === rows[0].price ? 'best' : ''}">${r.price === rows[0].price ? 'Lowest' : ''}</td></tr>`).join('')}
-    </table><p class="fine">Prices as checked ${esc(CHECKED_AT.slice(0, 10))}; other stores may have moved since.</p></div>` : '';
+    </table><p class="fine">Prices as checked ${esc(CHECKED_AT.slice(0, 16).replace('T', ' ') + ' UTC')}; other stores may have moved since.</p></div>` : '';
   detailEl.innerHTML = `<a class="back" href="#/">← Back to all deals</a>
   <div class="detail-card">
     <div class="meta"><span class="store">${esc(d.store)}</span><span>${esc(d.category)}</span>
