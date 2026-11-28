@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSleuth — Black Friday 2026, checked deal by deal</title>
+<meta name="description" content="32 real Black Friday 2026 deals, each price-checked on 28 Nov 2026 against the store or a deals source that names it. Search, filter, compare across stores.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🔍</span>
+      <div>
+        <h1>DealSleuth</h1>
+        <p class="tagline">Black Friday 2026 — every price checked, every discount verified.</p>
+      </div>
+    </div>
+    <div class="mast-stats" id="mast-stats"></div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section class="controls" aria-label="Find deals">
+    <label class="search-box">
+      <span class="sr-only">Search deals</span>
+      <input id="q" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
+    </label>
+    <div class="filter-row">
+      <label>Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+      <label>Store
+        <select id="store"><option value="">All stores</option></select>
+      </label>
+      <label>At least
+        <select id="minDiscount">
+          <option value="0" selected>Any discount</option>
+          <option value="10">10% off</option>
+          <option value="20">20% off</option>
+          <option value="40">40% off</option>
+          <option value="50">50% off</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="discount">Best deal first</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price">Lowest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <button id="reset" type="button">Clear filters</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="board" aria-label="Deals"></section>
+
+  <section id="detail" hidden aria-label="Deal detail"></section>
+
+  <section class="method" aria-label="How deals were checked">
+    <h2>How a deal earns its badge</h2>
+    <p>Every price on this board was read on <strong>28 Nov 2026</strong> from a
+    deals source that names the store — never copied from an old roundup.
+    The badge is pure arithmetic on the two prices:</p>
+    <ul class="scale">
+      <li><span class="badge b-blockbuster">Blockbuster</span> 50% off or more</li>
+      <li><span class="badge b-strong">Strong deal</span> 40–49% off</li>
+      <li><span class="badge b-good">Good deal</span> 20–39% off</li>
+      <li><span class="badge b-routine">Routine sale</span> 10–19% off</li>
+      <li><span class="badge b-weak">Weak deal</span> under 10% off — still listed, honestly</li>
+    </ul>
+    <p class="fine">A "new low" is only claimed when the source says so. Prices can
+    change or sell out — the check time on each deal is when its price was read.
+    Store links go to the store's own search for that exact product.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>DealSleuth · Black Friday 2026 board · 32 deals checked 28 Nov 2026 ·
+  Prices in US dollars · This board is not affiliated with any store.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
